@@ -1,10 +1,12 @@
 /* Bu yorum satırı, en üst satıra kolayca erişmek için yazılmıştır. */
 
+type ApplicationStatus = "Applied" | "Interview" | "Offer" | "Rejected";
+
 type Application = {
     id: number;
     company: string;
     position: string;
-    status: string;
+    status: ApplicationStatus;
     applicationCount: number;
     active: boolean;
 };
