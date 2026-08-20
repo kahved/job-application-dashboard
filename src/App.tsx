@@ -27,6 +27,10 @@ function getStatusMessage(value: ApplicationStatus): string {
     }
 }
 
+function handleApplicationSelect(application: Application): void {
+    console.log("Selected application: " + application.company);
+}
+
 function App() {
     const applications: Application[] = [
         {
@@ -66,7 +70,16 @@ function App() {
                         return (
                             <article key={app.id}>
                                 <p>Başvuru</p>
-                                <p>Şirket: {app.company}</p>
+                                <p>
+                                    Şirket: {app.company}
+                                    <button
+                                        onClick={() =>
+                                            handleApplicationSelect(app)
+                                        }
+                                    >
+                                        Detay seç
+                                    </button>
+                                </p>
                                 <p>Mevki: {app.position}</p>
                                 <p>Durum: {app.status}</p>
                                 <p>
@@ -82,5 +95,6 @@ function App() {
             </div>
         </div>
     );
+    
 }
 export default App;
