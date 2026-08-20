@@ -1,5 +1,5 @@
 /* Bu yorum satırı, en üst satıra kolayca erişmek için yazılmıştır. */
-
+import "./App.css";
 type ApplicationStatus = "Applied" | "Interview" | "Offer" | "Rejected";
 
 type Application = {
@@ -10,6 +10,22 @@ type Application = {
     applicationCount: number;
     active: boolean;
 };
+
+function getStatusMessage(value: ApplicationStatus): string {
+    switch (value) {
+        case "Applied":
+            return "Başvuru gönderildi";
+
+        case "Interview":
+            return "Mülakat aşamasında";
+
+        case "Offer":
+            return "Teklif alındı";
+
+        case "Rejected":
+            return "Başvuru Reddedildi";
+    }
+}
 
 function App() {
     const applications: Application[] = [
@@ -49,10 +65,14 @@ function App() {
                     applications.map((app) => {
                         return (
                             <article key={app.id}>
-                                <p>Basvuru:</p>
+                                <p>Başvuru</p>
                                 <p>Şirket: {app.company}</p>
                                 <p>Mevki: {app.position}</p>
                                 <p>Durum: {app.status}</p>
+                                <p>
+                                    Durum açıklaması:{" "}
+                                    {getStatusMessage(app.status)}
+                                </p>
                                 <p>Başvuru Sayısı: {app.applicationCount}</p>
                                 <p>Active: {app.active ? "true" : "false"}</p>
                             </article>

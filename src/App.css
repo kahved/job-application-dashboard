@@ -1,1 +1,84 @@
-article { border: 2px solid black;}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: #f4f6f8;
+    color: #1f2937;
+    font-family:
+        Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+}
+
+#root > div {
+    width: min(900px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 48px 0;
+}
+
+h1 {
+    margin: 0 0 32px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+article {
+    margin-bottom: 16px;
+    padding: 24px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+article:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+}
+
+article p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+article p:first-child {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #111827;
+}
+
+article p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+    #root > div {
+        width: min(100% - 24px, 900px);
+        padding: 28px 0;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+        margin-bottom: 24px;
+    }
+
+    article {
+        padding: 18px;
+    }
+}
