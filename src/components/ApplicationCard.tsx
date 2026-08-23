@@ -1,0 +1,41 @@
+import type { Application } from "../App";
+import type { ApplicationStatus } from "../App";
+
+type ApplicationCardProps = {
+    application: Application;
+    onSelect: (value: Application) => void;
+};
+
+function ApplicationCard({ application, onSelect }: ApplicationCardProps) {
+    function getStatusMessage(value: ApplicationStatus): string {
+        switch (value) {
+            case "Applied":
+                return "Başvuru gönderildi";
+
+            case "Interview":
+                return "Mülakat aşamasında";
+
+            case "Offer":
+                return "Teklif alındı";
+
+            case "Rejected":
+                return "Başvuru Reddedildi";
+        }
+    }
+    return (
+        <article>
+            <p>Başvuru</p>
+            <p>
+                Şirket: {application.company}
+                <button onClick={() => onSelect(application)}>Detay seç</button>
+            </p>
+            <p>Mevki: {application.position}</p>
+            <p>Durum: {application.status}</p>
+            <p>Durum açıklaması: {getStatusMessage(application.status)}</p>
+            <p>Başvuru Sayısı: {application.applicationCount}</p>
+            <p>Active: {application.active ? "true" : "false"}</p>
+        </article>
+    );
+}
+
+export default ApplicationCard;
