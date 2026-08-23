@@ -24,11 +24,12 @@ function ApplicationCard({ application, onSelect }: ApplicationCardProps) {
     }
     return (
         <article>
-            <p>Başvuru</p>
             <p>
-                Şirket: {application.company}
-                <button onClick={() => onSelect(application)}>Detay seç</button>
+                Başvuru
+                <br />
+                <button onClick={() => onSelect(application)}>Seç</button>
             </p>
+            <p>Şirket: {application.company}</p>
             <p>Mevki: {application.position}</p>
             <p>Durum: {application.status}</p>
             <p>Durum açıklaması: {getStatusMessage(application.status)}</p>

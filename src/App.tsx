@@ -1,5 +1,6 @@
 /* Bu yorum satırı, en üst satıra kolayca erişmek için yazılmıştır. */
 import "./App.css";
+import { useState } from "react";
 import ApplicationCard from "./components/ApplicationCard";
 export type ApplicationStatus = "Applied" | "Interview" | "Offer" | "Rejected";
 
@@ -12,11 +13,13 @@ export type Application = {
     active: boolean;
 };
 
-function handleApplicationSelect(application: Application): void {
-    console.log("Selected application: " + application.company);
-}
-
 function App() {
+    const [selectedApplication, setSelectedApplication] =
+        useState<Application | null>(null);
+
+    function handleApplicationSelect(application: Application): void {
+        setSelectedApplication(application);
+    }
     const applications: Application[] = [
         {
             id: 1,
@@ -47,6 +50,11 @@ function App() {
     return (
         <div>
             <h1>Job Application Dashboard</h1>
+            <h2>
+                {selectedApplication
+                    ? "Seçilen başvuru: " + selectedApplication.company
+                    : "Henüz başvuru seçilmedi"}
+            </h2>
             <div>
                 {applications.length === 0 ? (
                     <p>Başvuru bulunmuyor</p>
