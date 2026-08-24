@@ -20,7 +20,7 @@ function App() {
     function handleApplicationSelect(application: Application): void {
         setSelectedApplication(application);
     }
-    const applications: Application[] = [
+    const initialApplications: Application[] = [
         {
             id: 1,
             company: "Trendyol",
@@ -47,6 +47,17 @@ function App() {
         },
     ];
 
+    const [applications, setApplications] =
+        useState<Application[]>(initialApplications);
+
+    function handleToggleActive(id: number): void {
+        setApplications((applications) =>
+            applications.map((app) =>
+                app.id === id ? { ...app, active: !app.active } : app,
+            ),
+        );
+    }
+    
     return (
         <div>
             <h1>Job Application Dashboard</h1>
@@ -55,6 +66,7 @@ function App() {
                     ? "Seçilen başvuru: " + selectedApplication.company
                     : "Henüz başvuru seçilmedi"}
             </h2>
+            
             <div>
                 {applications.length === 0 ? (
                     <p>Başvuru bulunmuyor</p>
@@ -65,6 +77,7 @@ function App() {
                                 key={app.id}
                                 application={app}
                                 onSelect={handleApplicationSelect}
+                                onToggleActive={handleToggleActive}
                             />
                         );
                     })

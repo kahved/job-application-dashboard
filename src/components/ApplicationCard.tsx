@@ -4,9 +4,14 @@ import type { ApplicationStatus } from "../App";
 type ApplicationCardProps = {
     application: Application;
     onSelect: (value: Application) => void;
+    onToggleActive: (value: number) => void;
 };
 
-function ApplicationCard({ application, onSelect }: ApplicationCardProps) {
+function ApplicationCard({
+    application,
+    onSelect,
+    onToggleActive,
+}: ApplicationCardProps) {
     function getStatusMessage(value: ApplicationStatus): string {
         switch (value) {
             case "Applied":
@@ -34,7 +39,12 @@ function ApplicationCard({ application, onSelect }: ApplicationCardProps) {
             <p>Durum: {application.status}</p>
             <p>Durum açıklaması: {getStatusMessage(application.status)}</p>
             <p>Başvuru Sayısı: {application.applicationCount}</p>
-            <p>Active: {application.active ? "true" : "false"}</p>
+            <p>
+                Active: {application.active ? "true" : "false"}
+                <button onClick={() => onToggleActive(application.id)}>
+                    Active değiştir
+                </button>
+            </p>
         </article>
     );
 }
