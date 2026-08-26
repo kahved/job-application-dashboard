@@ -2,6 +2,7 @@
 import "./App.css";
 import { useState } from "react";
 import ApplicationCard from "./components/ApplicationCard";
+import type { FormEvent } from "react";
 export type ApplicationStatus = "Applied" | "Interview" | "Offer" | "Rejected";
 
 export type Application = {
@@ -47,6 +48,9 @@ function App() {
         },
     ];
 
+    const [company, setCompany] = useState("");
+    const [position, setPosition] = useState("");
+
     const [applications, setApplications] =
         useState<Application[]>(initialApplications);
 
@@ -57,7 +61,11 @@ function App() {
             ),
         );
     }
-    
+    function handleSubmit(event: FormEvent<HTMLFormElement>): void {
+        event.preventDefault();
+        console.log("New application: " + company + " - " + position);
+    }
+
     return (
         <div>
             <h1>Job Application Dashboard</h1>
@@ -66,7 +74,26 @@ function App() {
                     ? "Seçilen başvuru: " + selectedApplication.company
                     : "Henüz başvuru seçilmedi"}
             </h2>
-            
+            <form onSubmit={handleSubmit}>
+                <label htmlFor="company">Company: </label>
+                <input
+                    type="text"
+                    id="company"
+                    placeholder="Company"
+                    value={company}
+                    onChange={(event) => setCompany(event.target.value)}
+                />
+                <label htmlFor="position">Position: </label>
+                <input
+                    type="text"
+                    id="position"
+                    placeholder="position"
+                    value={position}
+                    onChange={(event) => setPosition(event.target.value)}
+                />
+                <button type="submit">Yeni başvuru ekle</button>
+            </form>
+            <hr />
             <div>
                 {applications.length === 0 ? (
                     <p>Başvuru bulunmuyor</p>
