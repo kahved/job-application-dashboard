@@ -12,6 +12,7 @@ export type Application = {
     status: ApplicationStatus;
     applicationCount: number;
     active: boolean;
+    notes?: string;
 };
 
 function App() {
@@ -26,6 +27,8 @@ function App() {
             status: "Applied",
             applicationCount: 1,
             active: true,
+            notes: "Frontend ekibi için başvuru yapıldı."
+
         },
         {
             id: 2,
@@ -42,6 +45,7 @@ function App() {
             status: "Rejected",
             applicationCount: 3,
             active: false,
+            notes: "İlan LinkedIn üzerinden bulundu."
         },
     ];
 
@@ -67,11 +71,12 @@ function App() {
         if (trimmedCompany !== "" && trimmedPosition !== "") {
             const newApplication: Application = {
                 id: Date.now(),
-                company: company,
-                position: position,
+                company: trimmedCompany,
+                position: trimmedPosition,
                 status: "Applied",
                 applicationCount: 1,
                 active: true,
+                
             };
 
             setApplications((applications) => [
@@ -128,6 +133,7 @@ function App() {
                                 application={app}
                                 onSelect={handleApplicationSelect}
                                 onToggleActive={handleToggleActive}
+                                
                             />
                         );
                     })

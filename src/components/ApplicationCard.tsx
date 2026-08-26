@@ -45,6 +45,7 @@ function ApplicationCard({
                     Active değiştir
                 </button>
             </p>
+            <p>{application.notes ? application.notes : "Not bulunmuyor" }</p>
         </article>
     );
 }
