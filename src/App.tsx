@@ -18,9 +18,6 @@ function App() {
     const [selectedApplication, setSelectedApplication] =
         useState<Application | null>(null);
 
-    function handleApplicationSelect(application: Application): void {
-        setSelectedApplication(application);
-    }
     const initialApplications: Application[] = [
         {
             id: 1,
@@ -53,7 +50,9 @@ function App() {
 
     const [applications, setApplications] =
         useState<Application[]>(initialApplications);
-
+    function handleApplicationSelect(application: Application): void {
+        setSelectedApplication(application);
+    }
     function handleToggleActive(id: number): void {
         setApplications((applications) =>
             applications.map((app) =>
@@ -63,7 +62,25 @@ function App() {
     }
     function handleSubmit(event: FormEvent<HTMLFormElement>): void {
         event.preventDefault();
-        console.log("New application: " + company + " - " + position);
+        const trimmedCompany = company.trim();
+        const trimmedPosition = position.trim();
+        if (trimmedCompany !== "" && trimmedPosition !== "") {
+            const newApplication: Application = {
+                id: Date.now(),
+                company: company,
+                position: position,
+                status: "Applied",
+                applicationCount: 1,
+                active: true,
+            };
+
+            setApplications((applications) => [
+                ...applications,
+                newApplication,
+            ]);
+            setCompany("");
+            setPosition("");
+        }
     }
 
     return (
@@ -75,23 +92,29 @@ function App() {
                     : "Henüz başvuru seçilmedi"}
             </h2>
             <form onSubmit={handleSubmit}>
-                <label htmlFor="company">Company: </label>
-                <input
-                    type="text"
-                    id="company"
-                    placeholder="Company"
-                    value={company}
-                    onChange={(event) => setCompany(event.target.value)}
-                />
-                <label htmlFor="position">Position: </label>
-                <input
-                    type="text"
-                    id="position"
-                    placeholder="position"
-                    value={position}
-                    onChange={(event) => setPosition(event.target.value)}
-                />
-                <button type="submit">Yeni başvuru ekle</button>
+                <fieldset>
+                    <legend>Yeni başvuru ekle</legend>
+
+                    <label htmlFor="company">Company: </label>
+                    <input
+                        type="text"
+                        id="company"
+                        placeholder="Company"
+                        value={company}
+                        onChange={(event) => setCompany(event.target.value)}
+                    />
+                    <br />
+                    <label htmlFor="position">Position: </label>
+                    <input
+                        type="text"
+                        id="position"
+                        placeholder="Position"
+                        value={position}
+                        onChange={(event) => setPosition(event.target.value)}
+                    />
+                    <br />
+                    <button type="submit">Yeni başvuru ekle</button>
+                </fieldset>
             </form>
             <hr />
             <div>
