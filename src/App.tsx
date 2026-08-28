@@ -27,8 +27,7 @@ function App() {
             status: "Applied",
             applicationCount: 1,
             active: true,
-            notes: "Frontend ekibi için başvuru yapıldı."
-
+            notes: "Frontend ekibi için başvuru yapıldı.",
         },
         {
             id: 2,
@@ -45,7 +44,7 @@ function App() {
             status: "Rejected",
             applicationCount: 3,
             active: false,
-            notes: "İlan LinkedIn üzerinden bulundu."
+            notes: "İlan LinkedIn üzerinden bulundu.",
         },
     ];
 
@@ -76,7 +75,6 @@ function App() {
                 status: "Applied",
                 applicationCount: 1,
                 active: true,
-                
             };
 
             setApplications((applications) => [
@@ -91,11 +89,16 @@ function App() {
     return (
         <div>
             <h1>Job Application Dashboard</h1>
-            <h2>
-                {selectedApplication
-                    ? "Seçilen başvuru: " + selectedApplication.company
-                    : "Henüz başvuru seçilmedi"}
-            </h2>
+            {selectedApplication ? (
+                <section>
+                    <h2>Seçilen Başvuru</h2>
+                    <p>Şirket: {selectedApplication.company}</p>
+                    <p>Pozisyon: {selectedApplication.position}</p>
+                    <p>Durum: {selectedApplication.status}</p>
+                </section>
+            ) : (
+                <p>Henüz başvuru seçilmedi</p>
+            )}
             <form onSubmit={handleSubmit}>
                 <fieldset>
                     <legend>Yeni başvuru ekle</legend>
@@ -133,7 +136,6 @@ function App() {
                                 application={app}
                                 onSelect={handleApplicationSelect}
                                 onToggleActive={handleToggleActive}
-                                
                             />
                         );
                     })
