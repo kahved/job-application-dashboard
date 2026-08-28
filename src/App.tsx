@@ -53,6 +53,12 @@ function App() {
 
     const [applications, setApplications] =
         useState<Application[]>(initialApplications);
+    const totalApplications = applications.length;
+    const activeApplications = applications.filter((app) => app.active).length;
+    const interviewApplications = applications.filter(
+        (app) => app.status === "Interview",
+    ).length;
+
     function handleApplicationSelect(application: Application): void {
         setSelectedApplication(application);
     }
@@ -125,6 +131,13 @@ function App() {
                 </fieldset>
             </form>
             <hr />
+            {applications.length > 0 ? (
+                <section>
+                    <p>Toplam başvuru: {totalApplications}</p>
+                    <p>Aktif başvuru: {activeApplications}</p>
+                    <p>Mülakat aşamasında: {interviewApplications}</p>
+                </section>
+            ) : "Hiç başvuru yok"}
             <div>
                 {applications.length === 0 ? (
                     <p>Başvuru bulunmuyor</p>
