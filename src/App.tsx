@@ -3,6 +3,7 @@ import "./App.css";
 import { useState } from "react";
 import ApplicationCard from "./components/ApplicationCard";
 import type { FormEvent } from "react";
+
 export type ApplicationStatus = "Applied" | "Interview" | "Offer" | "Rejected";
 
 export type Application = {
@@ -14,6 +15,8 @@ export type Application = {
     active: boolean;
     notes?: string;
 };
+
+type StatusFilter = ApplicationStatus | "All";
 
 function App() {
     const [selectedApplication, setSelectedApplication] =
@@ -53,6 +56,11 @@ function App() {
 
     const [applications, setApplications] =
         useState<Application[]>(initialApplications);
+    const [selectedStatus, setSelectedStatus] = useState<StatusFilter>("All");
+    const filteredApplications =
+        selectedStatus === "All"
+            ? applications
+            : applications.filter((app) => app.status === selectedStatus);
     const totalApplications = applications.length;
     const activeApplications = applications.filter((app) => app.active).length;
     const interviewApplications = applications.filter(
@@ -133,16 +141,45 @@ function App() {
             <hr />
             {applications.length > 0 ? (
                 <section>
-                    <p>Toplam başvuru: {totalApplications}</p>
-                    <p>Aktif başvuru: {activeApplications}</p>
-                    <p>Mülakat aşamasında: {interviewApplications}</p>
+                    <p>
+                        Toplam başvuru: {totalApplications} | Aktif başvuru:{" "}
+                        {activeApplications} | Mülakat aşamasında:{" "}
+                        {interviewApplications}
+                    </p>
                 </section>
-            ) : "Hiç başvuru yok"}
+            ) : (
+                "Hiç başvuru yok"
+            )}
+            <select
+                name="application-filter"
+                id="application-filter"
+                value={selectedStatus}
+                onChange={(event) => {
+                    const value = event.target.value;
+
+                    if (
+                        value === "All" ||
+                        value === "Applied" ||
+                        value === "Interview" ||
+                        value === "Offer" ||
+                        value === "Rejected"
+                    ) {
+                        setSelectedStatus(value);
+                    }
+                }}
+            >
+                <option value="All">All</option>
+                <option value="Applied">Applied</option>
+                <option value="Interview">Interview</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+            <hr />
             <div>
-                {applications.length === 0 ? (
+                {filteredApplications.length === 0 ? (
                     <p>Başvuru bulunmuyor</p>
                 ) : (
-                    applications.map((app) => {
+                    filteredApplications.map((app) => {
                         return (
                             <ApplicationCard
                                 key={app.id}
