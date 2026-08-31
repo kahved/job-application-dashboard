@@ -1,0 +1,45 @@
+[
+  {
+    "id": 101,
+    "company": "Turkcell",
+    "position": "Junior Frontend Developer",
+    "status": "Applied",
+    "applicationCount": 1,
+    "active": true
+  },
+  {
+    "id": 102,
+    "company": "Migros One",
+    "position": "Frontend Developer",
+    "status": "Interview",
+    "applicationCount": 2,
+    "active": true,
+    "notes": "Teknik görüşme planlanıyor."
+  },
+  {
+    "id": 1,
+    "company": "Trendyol",
+    "position": "Junior Frontend Developer",
+    "status": "Applied",
+    "applicationCount": 1,
+    "active": true,
+    "notes": "Frontend ekibi için başvuru yapıldı."
+  },
+  {
+    "id": 2,
+    "company": "Hepsiburada",
+    "position": "Frontend Developer",
+    "status": "Interview",
+    "applicationCount": 2,
+    "active": true
+  },
+  {
+    "id": 3,
+    "company": "Getir",
+    "position": "Junior Software Developer",
+    "status": "Rejected",
+    "applicationCount": 3,
+    "active": false,
+    "notes": "İlan Lin"
+  }
+]

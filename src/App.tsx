@@ -1,6 +1,6 @@
 /* Bu yorum satırı, en üst satıra kolayca erişmek için yazılmıştır. */
 import "./App.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ApplicationCard from "./components/ApplicationCard";
 import type { FormEvent } from "react";
 
@@ -18,44 +18,42 @@ export type Application = {
 
 type StatusFilter = ApplicationStatus | "All";
 
+async function fetchApplications(): Promise<Application[]> {
+    try {
+        const response = await fetch("/applications.json");
+
+        if (!response.ok) {
+            throw new Error(`İstek başarısız! Kod: ${response.status}`);
+        }
+
+        const data: Application[] = await response.json();
+
+        return data;
+    } catch (error) {
+        console.error("Başvurular çekilirken hata oluştu:", error);
+
+        throw error;
+    }
+}
+
 function App() {
     const [selectedApplication, setSelectedApplication] =
         useState<Application | null>(null);
 
-    const initialApplications: Application[] = [
-        {
-            id: 1,
-            company: "Trendyol",
-            position: "Junior Frontend Developer",
-            status: "Applied",
-            applicationCount: 1,
-            active: true,
-            notes: "Frontend ekibi için başvuru yapıldı.",
-        },
-        {
-            id: 2,
-            company: "Hepsiburada",
-            position: "Frontend Developer",
-            status: "Interview",
-            applicationCount: 2,
-            active: true,
-        },
-        {
-            id: 3,
-            company: "Getir",
-            position: "Junior Software Developer",
-            status: "Rejected",
-            applicationCount: 3,
-            active: false,
-            notes: "İlan LinkedIn üzerinden bulundu.",
-        },
-    ];
+    useEffect(() => {
+        async function loadApplications(): Promise<void> {
+            const data = await fetchApplications();
+
+            setApplications(data);
+        }
+
+        loadApplications();
+    }, []);
 
     const [company, setCompany] = useState("");
     const [position, setPosition] = useState("");
 
-    const [applications, setApplications] =
-        useState<Application[]>(initialApplications);
+    const [applications, setApplications] = useState<Application[]>([]);
     const [selectedStatus, setSelectedStatus] = useState<StatusFilter>("All");
     const filteredApplications =
         selectedStatus === "All"
