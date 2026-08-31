@@ -1,5 +1,5 @@
-import type { Application } from "../App";
-import type { ApplicationStatus } from "../App";
+import type { Application, ApplicationStatus } from "../types";
+
 
 type ApplicationCardProps = {
     application: Application;

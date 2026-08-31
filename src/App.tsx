@@ -3,20 +3,8 @@ import "./App.css";
 import { useState, useEffect } from "react";
 import ApplicationCard from "./components/ApplicationCard";
 import type { FormEvent } from "react";
-
-export type ApplicationStatus = "Applied" | "Interview" | "Offer" | "Rejected";
-
-export type Application = {
-    id: number;
-    company: string;
-    position: string;
-    status: ApplicationStatus;
-    applicationCount: number;
-    active: boolean;
-    notes?: string;
-};
-
-type StatusFilter = ApplicationStatus | "All";
+import type { Application, StatusFilter} from "./types"
+ 
 
 async function fetchApplications(): Promise<Application[]> {
     try {
