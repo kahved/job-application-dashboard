@@ -1,4 +1,4 @@
-import { useParams } from "react-router";
+import { useParams, Link } from "react-router";
 import { useState, useEffect } from "react";
 import type { Application } from "../types";
 import { fetchApplications } from "../api/applications";
@@ -54,6 +54,7 @@ function ApplicationDetails() {
             <p>Şirket: {application.company}</p>
             <p>Pozisyon: {application.position}</p>
             <p>Durum: {application.status}</p>
+            <Link to="/applications">Başvuru listesine dön</Link>
         </section>
     );
 }
