@@ -1,32 +1,50 @@
 import { useParams } from "react-router";
-const applications = [
-    {
-        id: 101,
-        company: "Turkcell",
-        position: "Junior Frontend Developer",
-        status: "Applied",
-        applicationCount: 1,
-        active: true,
-    },
-    {
-        id: 102,
-        company: "Migros One",
-        position: "Frontend Developer",
-        status: "Interview",
-        applicationCount: 2,
-        active: true,
-    },
-];
+import { useState, useEffect } from "react";
+import type { Application } from "../types";
+import { fetchApplications } from "../api/applications";
+
 function ApplicationDetails() {
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(false);
+    const [applications, setApplications] = useState<Application[]>([]);
+
+    useEffect(() => {
+        async function loadApplications(): Promise<void> {
+            try {
+                const data = await fetchApplications();
+                setApplications(data);
+            } catch {
+                setError(true);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        loadApplications();
+    }, []);
+
     const { id } = useParams();
+
     if (id === undefined) {
         return <p>Geçersiz başvuru ID</p>;
     }
+
+    if (loading) {
+        return <p>Başvuru yükleniyor...</p>;
+    }
+
+    if (error) {
+        return <p>Başvurular yüklenemedi.</p>;
+    }
+
     const convertedId = Number(id);
-    const application = applications.find((app) => app.id === convertedId);
+
+    const application = applications.find(
+        (app) => app.id === convertedId
+    );
 
     if (application === undefined) {
-        return <p>Geçersiz başvuru ID</p>;
+        return <p>Başvuru bulunamadı</p>;
     }
 
     return (

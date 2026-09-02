@@ -1,5 +1,5 @@
 import type { Application, ApplicationStatus } from "../types";
-
+import { Link } from "react-router";
 
 type ApplicationCardProps = {
     application: Application;
@@ -45,7 +45,8 @@ function ApplicationCard({
                     Active değiştir
                 </button>
             </p>
-            <p>{application.notes ? application.notes : "Not bulunmuyor" }</p>
+            <Link to={`/applications/${application.id}`}>Detaya git</Link>
+            <p>{application.notes ? application.notes : "Not bulunmuyor"}</p>
         </article>
     );
 }
