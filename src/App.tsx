@@ -78,7 +78,7 @@ function App() {
             ),
         );
     }
-
+updateApplications
     return (
         <div>
             <h1>Job Application Dashboard</h1>

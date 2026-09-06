@@ -18,3 +18,4 @@ export type ApplicationSummary = Pick<
 
 
 export type StatusFilter = ApplicationStatus | "All";
+export type ReadonlyApplication = Readonly<Application>;
