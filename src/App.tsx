@@ -78,9 +78,7 @@ function App() {
             ),
         );
     }
-updateApplications(101, {
-    status: "Interview",
-});
+
     return (
         <div>
             <h1>Job Application Dashboard</h1>

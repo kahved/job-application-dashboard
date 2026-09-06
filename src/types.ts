@@ -10,4 +10,11 @@ export type Application = {
     notes?: string;
 };
 
+export type ApplicationSummary = Pick<
+    Application,
+    "company" | "position" | "status"
+>;
+
+
+
 export type StatusFilter = ApplicationStatus | "All";
