@@ -7,26 +7,19 @@ type ApplicationCardProps = {
     onToggleActive: (value: number) => void;
 };
 
+const statusMessages: Record<ApplicationStatus, string> = {
+    Applied: "Başvuru gönderildi",
+    Interview: "Mülakat aşamasında",
+    Offer: "Teklif alındı",
+    Rejected: "Başvuru Reddedildi",
+};
+
 function ApplicationCard({
     application,
     onSelect,
     onToggleActive,
 }: ApplicationCardProps) {
-    function getStatusMessage(value: ApplicationStatus): string {
-        switch (value) {
-            case "Applied":
-                return "Başvuru gönderildi";
 
-            case "Interview":
-                return "Mülakat aşamasında";
-
-            case "Offer":
-                return "Teklif alındı";
-
-            case "Rejected":
-                return "Başvuru Reddedildi";
-        }
-    }
     return (
         <article>
             <p>
@@ -37,7 +30,7 @@ function ApplicationCard({
             <p>Şirket: {application.company}</p>
             <p>Mevki: {application.position}</p>
             <p>Durum: {application.status}</p>
-            <p>Durum açıklaması: {getStatusMessage(application.status)}</p>
+            <p>Durum açıklaması: {statusMessages[(application.status)]}</p>
             <p>Başvuru Sayısı: {application.applicationCount}</p>
             <p>
                 Active: {application.active ? "true" : "false"}
