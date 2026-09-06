@@ -68,6 +68,19 @@ function App() {
         }
     }
 
+    function updateApplications(
+        id: number,
+        changes: Partial<Omit<Application, "id">>,
+    ): void {
+        setApplications((applications) =>
+            applications.map((app) =>
+                app.id === id ? { ...app, ...changes } : app,
+            ),
+        );
+    }
+updateApplications(101, {
+    status: "Interview",
+});
     return (
         <div>
             <h1>Job Application Dashboard</h1>
