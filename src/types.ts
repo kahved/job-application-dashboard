@@ -15,6 +15,8 @@ export type ApplicationSummary = Pick<
     "company" | "position" | "status"
 >;
 
+export type ApplicationUpdate = Partial<Omit<Application, "id">>
+
 
 
 export type StatusFilter = ApplicationStatus | "All";

@@ -3,7 +3,7 @@ import "./App.css";
 import { useState, useEffect } from "react";
 import ApplicationCard from "./components/ApplicationCard";
 import type { FormEvent } from "react";
-import type { Application, StatusFilter } from "./types";
+import type { Application, StatusFilter, ApplicationUpdate } from "./types";
 import { fetchApplications } from "./api/applications";
 
 function App() {
@@ -68,17 +68,14 @@ function App() {
         }
     }
 
-    function updateApplications(
-        id: number,
-        changes: Partial<Omit<Application, "id">>,
-    ): void {
+    function updateApplications(id: number, changes: ApplicationUpdate): void {
         setApplications((applications) =>
             applications.map((app) =>
                 app.id === id ? { ...app, ...changes } : app,
             ),
         );
     }
-updateApplications
+    updateApplications;
     return (
         <div>
             <h1>Job Application Dashboard</h1>
