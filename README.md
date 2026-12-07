@@ -1,32 +1,49 @@
-# React + TypeScript + Vite
+# Job Application Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A small React + TypeScript project for tracking job applications.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Add and list applications
+- Filter by application status
+- View application statistics
+- Toggle active/inactive state
+- View application details with React Router
+- Load and validate application data from JSON
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- TypeScript
+- Vite
+- React Router
+- CSS
 
-## Expanding the Oxlint configuration
+## TypeScript Topics
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+- Type aliases
+- Union types
+- Typed props and state
+- `null` / `undefined` handling
+- Type narrowing
+- `unknown`
+- Runtime validation
+- Custom type guards
+- `Partial`, `Omit`, `Pick`, `Readonly`, `Record`
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Run
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Production build:
+
+```bash
+npm run build
+```
+
+## Purpose
+
+Built as a learning and portfolio project to practice practical TypeScript usage in a React application.
