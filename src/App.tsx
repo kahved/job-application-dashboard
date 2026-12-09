@@ -4,17 +4,24 @@ import { useState, useEffect } from "react";
 import ApplicationCard from "./components/ApplicationCard";
 import type { FormEvent } from "react";
 import type { Application, StatusFilter, ApplicationUpdate } from "./types";
-import { fetchApplications } from "./api/applications";
+import { fetchApplications, saveNewApplication } from "./api/applications";
 
 function App() {
     const [selectedApplication, setSelectedApplication] =
         useState<Application | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState(false);
+    const [saveError, setSaveError] = useState(false);
 
     useEffect(() => {
         async function loadApplications(): Promise<void> {
-            const data = await fetchApplications();
-
-            setApplications(data);
+            try {
+                setApplications(await fetchApplications());
+            } catch {
+                setLoadError(true);
+            } finally {
+                setLoading(false);
+            }
         }
 
         loadApplications();
@@ -47,6 +54,7 @@ function App() {
     }
     function handleSubmit(event: FormEvent<HTMLFormElement>): void {
         event.preventDefault();
+        if (loading || loadError) return;
         const trimmedCompany = company.trim();
         const trimmedPosition = position.trim();
         if (trimmedCompany !== "" && trimmedPosition !== "") {
@@ -58,6 +66,14 @@ function App() {
                 applicationCount: 1,
                 active: true,
             };
+
+            try {
+                saveNewApplication(newApplication);
+                setSaveError(false);
+            } catch {
+                setSaveError(true);
+                return;
+            }
 
             setApplications((applications) => [
                 ...applications,
@@ -90,7 +106,7 @@ function App() {
                 <p>Henüz başvuru seçilmedi</p>
             )}
             <form onSubmit={handleSubmit}>
-                <fieldset>
+                <fieldset disabled={loading || loadError}>
                     <legend>Yeni başvuru ekle</legend>
 
                     <label htmlFor="company">Company: </label>
@@ -114,6 +130,8 @@ function App() {
                     <button type="submit">Yeni başvuru ekle</button>
                 </fieldset>
             </form>
+            {loadError && <p role="alert">Başvurular yüklenemedi.</p>}
+            {saveError && <p role="alert">Başvuru tarayıcıya kaydedilemedi.</p>}
             <hr />
             {applications.length > 0 ? (
                 <section>

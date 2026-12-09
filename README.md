@@ -46,4 +46,4 @@ npm run build
 
 ## Purpose
 
-Built as a learning and portfolio project to practice practical TypeScript usage in a React application.
+Built as a learning and portfolio project to practice practical TypeScript usage in a React application

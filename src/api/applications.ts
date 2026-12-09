@@ -25,6 +25,24 @@ import type { Application } from "../types";
             );
         }
         
+const storageKey = "job-dashboard:new-applications";
+
+function readLocalApplications(): Application[] {
+    try {
+        const data: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+        return Array.isArray(data) ? data.filter(isApplication) : [];
+    } catch {
+        return [];
+    }
+}
+
+export function saveNewApplication(application: Application): void {
+    localStorage.setItem(
+        storageKey,
+        JSON.stringify([...readLocalApplications(), application]),
+    );
+}
+
 export async function fetchApplications(): Promise<Application[]> {
     try {
         const response = await fetch("/applications.json");
@@ -44,7 +62,7 @@ export async function fetchApplications(): Promise<Application[]> {
         if (!data.every(isApplication)) {
             throw new Error(`Veriler belirtilen tipe uygun değil.`);
         }
-        return data;
+        return [...data, ...readLocalApplications()];
     } catch (error) {
         console.error("Başvurular çekilirken hata oluştu:", error);
 
